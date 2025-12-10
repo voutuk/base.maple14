@@ -7,11 +7,14 @@ Linux Kernel 3.18 (64bit) + Drivers + Busybox + GCC + glibc + wpa_supplicant (fo
 
 ## BUILD INSTRUCTIONS
 
-mkdir /opt/sysroot
+- **docker run (legacy manual run)**
+	- `mkdir /opt/sysroot`
+	- `docker run -it --mount type=bind,source=/opt/sysroot,target=/opt/sysroot --rm debian:buster /bin/bash -c "apt-get update; apt-get install -y git; cd /opt; git clone https://github.com/buzzy/linux.base.git; bash"`
+	- `time bash linux.base/create.sh`
 
-docker run -it --mount type=bind,source=/opt/sysroot,target=/opt/sysroot --rm debian:buster /bin/bash -c "apt-get update; apt-get install -y git; cd /opt; git clone https://github.com/buzzy/linux.base.git; bash"
+- **docker build (recommended)**
+	- `docker buildx build --target artifact --output type=local,dest=/opt/sysroot .`
 
-time bash linux.base/create.sh
 
 ## ENABLE USB BOOT
 
