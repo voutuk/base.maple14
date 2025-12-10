@@ -1,0 +1,37 @@
+name: cloud-build
+
+on:
+  workflow_dispatch: {}
+
+concurrency:
+  group: cloud-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build sysroot with Dockerfile
+        run: |
+          docker buildx build \
+            --target artifact \
+            --output type=local,dest=./build-out \
+            .
+
+      - name: Package sysroot
+        run: |
+          cd build-out
+          tar -czf ../sysroot.tar.gz opt/sysroot
+
+      - name: Upload sysroot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sysroot
+          path: sysroot.tar.gz
+          retention-days: 7

@@ -15,6 +15,10 @@ Linux Kernel 3.18 (64bit) + Drivers + Busybox + GCC + glibc + wpa_supplicant (fo
 - **docker build (recommended)**
 	- `docker buildx build --target artifact --output type=local,dest=/opt/sysroot .`
 
+- **cloud build (GitHub Actions)**
+	- Run the workflow `cloud-build` (workflow_dispatch) in GitHub Actions.
+	- Output artifact: download `sysroot` artifact containing `/opt/sysroot`.
+
 
 ## ENABLE USB BOOT
 
