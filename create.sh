@@ -99,7 +99,7 @@ rm -rf /opt/sysroot/tmp/*
 
 #BINUTILS
 cd /opt
-wget https://ftp.yzu.edu.tw/gnu/binutils/binutils-2.32.tar.xz
+wget https://ftp.gnu.org/gnu/binutils/binutils-2.32.tar.xz
 tar xfv binutils-2.32.tar.xz
 cd binutils-2.32
 
@@ -126,7 +126,7 @@ make tooldir=/opt/sysroot/usr install
 
 #GCC
 cd /opt
-wget http://ftp.tsukuba.wide.ad.jp/software/gcc/releases/gcc-8.3.0/gcc-8.3.0.tar.xz
+wget https://ftp.gnu.org/gnu/gcc/gcc-8.3.0/gcc-8.3.0.tar.xz
 tar xfv gcc-8.3.0.tar.xz
 cd gcc-8.3.0
 ./contrib/download_prerequisites
@@ -164,7 +164,7 @@ ln -s arm-linux-gnueabihf-gcc /opt/sysroot/usr/bin/cc
 
 #bison
 cd /opt
-wget http://ftp.twaren.net/Unix/GNU/gnu/bison/bison-3.4.1.tar.xz
+wget https://ftp.gnu.org/gnu/bison/bison-3.4.1.tar.xz
 tar xfv bison-3.4.1.tar.xz
 cd bison-3.4.1
 ./configure \
@@ -199,7 +199,7 @@ rm -fr /opt/sysroot/tmp/*
 
 #make
 cd /opt
-wget http://ftp.twaren.net/Unix/GNU/gnu/make/make-4.2.1.tar.gz
+wget https://ftp.gnu.org/gnu/make/make-4.2.1.tar.gz
 tar xfv make-4.2.1.tar.gz
 cd make-4.2.1
 sed -i '211,217 d; 219,229 d; 232 d' glob/glob.c
@@ -282,7 +282,7 @@ rm -fr /tmp/iw
 
 #zlib
 cd /opt
-wget https://zlib.net/zlib-1.2.11.tar.gz
+wget https://sourceforge.net/projects/libpng/files/zlib/1.2.11/zlib-1.2.11.tar.gz
 tar xfv zlib-1.2.11.tar.gz
 cd zlib-1.2.11
 ./configure \
@@ -352,7 +352,7 @@ rm -fr /tmp/openssl
 
 #ncurses
 cd /opt
-wget https://ftp.gnu.org/pub/gnu/ncurses/ncurses-6.1.tar.gz
+wget https://ftp.gnu.org/gnu/ncurses/ncurses-6.1.tar.gz
 tar xfv ncurses-6.1.tar.gz
 cd ncurses-6.1
 ./configure \
